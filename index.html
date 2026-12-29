@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Personal portfolio website of Shashank Pant, a backend and AI engineering student. It opens on an orange retro TV that plays a scene from a NASA film, then flies through the screen and a tunnel of stars into the site. Visitors step through a recursion tree drawn as a constellation, open night-sky project and job cards, and copy an email address. Black with moving white stars. Also known as a developer portfolio or resume site.">
 <meta name="description" content="Shashank Pant builds backends in Java and Python, and AI features on top of them. Projects, internships and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Sora:wght@600&family=Montserrat:wght@700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Sora:wght@600&family=Montserrat:wght@700&family=Figtree:wght@400;500;600&family=Kalam:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--head:"Familjen Grotesk";--paper:#040406;--ink:#f3f4f8;--soft:#bfc2d0;--tech:#aeb2c4;--deep:rgba(9,9,13,.66);--coral:#fff;--hot:#fff;--on:#08080c;--sky:#e4e8f5;--dim:#4b4d5b;--dimt:#8b8e9e;--line:#34353f;--rule:#474955;--lift:rgba(255,255,255,.07);--sel:#f3f4f8}
 *{box-sizing:border-box;min-width:0}
@@ -337,6 +337,58 @@ section:focus,#top:focus,#contact:focus{outline:none}
 .btn.warm:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* Projects: the heading stays beside two rows of cards on wide screens. */
 @media(min-width:1081px){#projects .lead{grid-row:span 2;align-self:start;position:sticky;top:150px}}
+/* Work: three video tapes and a player. */
+.vhs{position:relative;isolation:isolate;margin-top:26px;display:grid;grid-template-columns:repeat(12,1fr);gap:0 30px;--w:326px;--h:192px}
+#work{padding-top:clamp(40px,4.4vw,60px)}
+.bay{position:relative;grid-row:1;height:var(--h);width:var(--w);justify-self:center;border-radius:12px;box-shadow:inset 0 0 0 1.5px #24262f;transform:rotate(var(--r))}
+.bay:nth-child(1){grid-column:1/5;--r:-3deg;justify-self:start}.bay:nth-child(2){grid-column:5/9;--r:1.6deg}.bay:nth-child(3){grid-column:9/13;--r:-1.4deg;justify-self:end}
+.tape{position:relative;display:block;width:var(--w);height:var(--h);padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.tape:focus-visible{outline:none}.tape:focus-visible .tape__in{outline:3px solid #fff;outline-offset:4px}
+.tape__in{position:absolute;inset:0;border-radius:12px;padding:15px 14px;background:linear-gradient(#2d2e36,#15161b 12%,#101115 85%,#07080a);box-shadow:inset 0 2px 0 #5b5d6a,inset 0 0 0 1px #34353f,0 20px 30px rgba(0,0,0,.75);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.tape__in::before,.tape__in::after{content:"";position:absolute;top:14px;bottom:14px;width:8px;background:repeating-linear-gradient(#050608 0 4px,#33343d 4px 6px)}
+.tape__in::before{left:3px}.tape__in::after{right:3px}
+.tape:not([aria-pressed=true]):hover .tape__in{transform:translateY(-12px) rotate(-1.5deg) scale(1.02)}
+.tape__label{display:block;height:98px;border-radius:5px;padding:20px 13px 0;color:#1b1c26;font:700 25px/1.2 Kalam,cursive;background:linear-gradient(var(--c) 0 9px,transparent 9px 13px,var(--c) 13px 17px,transparent 17px),repeating-linear-gradient(#f4ecd9 0 24px,#cfc4a8 24px 25px);box-shadow:inset 0 0 14px rgba(168,149,112,.35)}
+.tape__label small{display:block;font:400 16px/1.5 Kalam,cursive;white-space:nowrap}
+.tape__win{display:flex;justify-content:space-between;align-items:center;height:54px;margin:10px 32px 0;padding:0 24px;border-radius:9px;background:linear-gradient(#3b2a20,#3b2a20) center/54px 26px no-repeat,#07080b;box-shadow:inset 0 3px 8px #000,0 1px 0 #44464f}
+.reel{width:44px;height:44px;border-radius:50%;border:3px solid #241a14;background:radial-gradient(circle,#0a0b0e 0 25%,#eef0f6 26% 42%,transparent 43%),repeating-conic-gradient(#eef0f6 0 14deg,transparent 14deg 60deg),#3b2a20;animation:reel 2.6s linear infinite paused}
+.vhs.playing [aria-pressed=true] .reel{animation-play-state:running}
+@keyframes reel{to{transform:rotate(-360deg)}}
+.player{grid-column:1/7;grid-row:2;position:relative;margin-top:172px;height:176px}
+.player__body,.player__front{position:absolute;left:0;right:0;border-radius:16px;background:linear-gradient(#f0a03c,#d9791a 14%,#c26410) 0 0/100% 176px no-repeat}
+.player__body{inset:0;box-shadow:inset 0 2px 0 #ffd08a,0 11px 0 #6b3405,0 34px 50px #000}
+.player__front{z-index:3;top:84px;bottom:0;border-radius:0 0 16px 16px;background-position:0 -84px}
+.slot{position:absolute;left:26px;top:24px;width:350px;height:60px;border-radius:9px 9px 0 0;background:linear-gradient(#000,#1b0d03);box-shadow:inset 0 8px 14px #000}
+.player__front::before{content:"";position:absolute;left:26px;width:350px;top:0;height:3px;border-radius:2px;background:#ffb35a}
+.lcd{position:absolute;right:24px;top:24px;left:398px;height:60px;border-radius:9px;background:#061018;box-shadow:inset 0 3px 10px #000,0 2px 0 #ffb35a;color:#8bd0fe;text-shadow:0 0 12px #8bb9fe;font:600 19px/1.25 var(--head),sans-serif;padding:7px 14px;font-variant-numeric:tabular-nums}
+.lcd span{display:block}
+.vkeys{position:absolute;left:26px;right:24px;bottom:22px;display:flex;gap:12px}
+.vkeys button{height:46px;flex:0 0 78px;border:0;border-radius:9px;background:linear-gradient(#5a2c08,#3a1a03);box-shadow:inset 0 1px 0 #a35a1c,0 4px 0 #241001;display:grid;place-items:center;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.vkeys button:hover{background:linear-gradient(#70380c,#4a2205)}.vkeys button:active,.vkeys .down{transform:translateY(3px);box-shadow:inset 0 1px 0 #a35a1c,0 1px 0 #241001}
+.vkeys button:focus-visible{outline:3px solid #fff;outline-offset:3px}.vkeys svg{width:20px;fill:#ffe2b8}
+.show{grid-column:7/13;grid-row:2;margin-top:22px;position:relative;border-radius:26px;border:11px solid #17181e;outline:1px solid #3a3c48;background:radial-gradient(circle at 50% 35%,#172b4e,#070b16 80%);box-shadow:inset 0 0 50px #000;overflow:hidden;display:grid;min-height:328px;align-self:end}
+.show::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.16) 2px 4px)}
+.show canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;image-rendering:pixelated;z-index:2}
+.story{grid-area:1/1;padding:24px 28px 26px;visibility:hidden}
+.story.on{visibility:visible}
+.story h3{font-size:27px;line-height:1.2}.story h3+p{color:#8bb9fe;margin:3px 0 12px}
+.story p{margin:0 0 11px;max-width:none;font-size:17px;line-height:1.5}.story p:last-child{color:var(--tech);margin:0}
+.story.on>*{animation:line .5s both cubic-bezier(.2,.8,.3,1)}.story.on>:nth-child(2){animation-delay:.07s}.story.on>:nth-child(3){animation-delay:.14s}.story.on>:nth-child(4){animation-delay:.21s}.story.on>:nth-child(5){animation-delay:.28s}
+@keyframes line{from{opacity:0;transform:translateY(12px)}}
+.idle{grid-area:1/1;place-self:center;color:var(--soft);visibility:hidden;font-size:20px;text-align:center;padding:20px}.idle.on{visibility:visible}
+@media(max-width:1140px){
+.vhs{display:block;max-width:560px;margin-inline:auto}
+.bay,.bay:nth-child(n){margin:0 auto -92px}.bay:nth-child(2){margin-left:calc((100% - var(--w))*.8)}.bay:nth-child(3){margin-bottom:0}.bay:nth-child(1){margin-left:calc((100% - var(--w))*.2)}
+.player{margin-top:186px}.show{margin-top:38px}
+}
+@media(max-width:600px){
+.vhs{--w:316px}
+.slot,.player__front::before{left:50%;width:336px;max-width:calc(100% - 8px);transform:translateX(-50%)}
+.player,.player__body{height:206px}.player__body,.player__front{background-size:100% 206px}
+.lcd{left:16px;right:16px;top:98px;height:36px;display:flex;justify-content:space-between;padding:6px 12px;z-index:4;font-size:18px}
+.vkeys{left:16px;right:16px;bottom:16px;gap:10px}.vkeys button{flex:1}
+.story{padding:18px 18px 20px}.story h3{font-size:24px}
+}
 </style>
 <script>{const e=document.documentElement;e.dataset.look='stars';e.classList.add('tvon');history.scrollRestoration='manual';}</script>
 </head>
@@ -428,28 +480,19 @@ section:focus,#top:focus,#contact:focus{outline:none}
 
 <section class="band" id="work"><div class="in">
 <h2>Work</h2>
-<div class="cards">
-<article class="pcard pcard--card" data-open="d-espire">
-<div class="pcard__glow"></div>
-<div class="pcard__title-area"><h3>Espire Infolabs</h3><span class="pcard__tag">Now</span></div>
-<div class="pcard__body"><div class="pcard__description">AI Data Engineer Intern. I build the platform that sets up new warehouse customers.</div>
-<div class="pcard__feature-grid"><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20,4C21.1,4 22,4.9 22,6V18C22,19.1 21.1,20 20,20H4C2.9,20 2,19.1 2,18V6C2,4.9 2.9,4 4,4H20M4,6V18H20V6H4M6,9H18V11H6V9M6,13H16V15H6V13Z"/></svg></div><span class="pcard__feature-text">Document AI</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.56L16.07,16.43L16.62,10.33H9.38L9.2,8.3H16.8L17,6.31H7L7.56,12.32H14.45L14.22,14.9L12,15.5L9.78,14.9L9.64,13.24H7.64L7.93,16.43L12,17.56M4.07,3H19.93L18.5,19.2L12,21L5.5,19.2L4.07,3Z"/></svg></div><span class="pcard__feature-text">FastAPI</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z"/></svg></div><span class="pcard__feature-text">PostgreSQL</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.19,6.35C8.41,7.13 7.75,8.05 7.25,9H5V11H7.12C7.05,11.32 7,11.66 7,12C7,12.34 7.05,12.68 7.12,13H5V15H7.25C7.75,15.95 8.41,16.87 9.19,17.65L7.77,19.07L9.88,21.18L11.3,19.77C11.85,20.03 12.41,20.2 13,20.31V23H15V20.31C15.59,20.2 16.15,20.03 16.7,19.77L18.12,21.18L20.23,19.07L18.81,17.65C19.59,16.87 20.25,15.95 20.75,15H23V13H20.88C20.95,12.68 21,12.34 21,12C21,11.66 20.95,11.32 20.88,11H23V9H20.75C20.25,8.05 19.59,7.13 18.81,6.35L20.23,4.93L18.12,2.82L16.7,4.23C16.15,3.97 15.59,3.8 15,3.69V1H13V3.69C12.41,3.8 11.85,3.97 11.3,4.23L9.88,2.82L7.77,4.93L9.19,6.35M13,17A5,5 0 0,1 8,12A5,5 0 0,1 13,7A5,5 0 0,1 18,12A5,5 0 0,1 13,17Z"/></svg></div><span class="pcard__feature-text">React</span></div></div>
-<div class="pcard__actions"><div class="pcard__price">Aug 2026<span class="pcard__price-period">to present, hybrid</span></div><button class="pcard__button" type="button" aria-haspopup="dialog" aria-label="Open Espire Infolabs">Open</button></div></div>
-</article>
-<article class="pcard pcard--card" data-open="d-kvgai">
-<div class="pcard__glow"></div>
-<div class="pcard__title-area"><h3>KVGAI Tech</h3><span class="pcard__tag">Remote</span></div>
-<div class="pcard__body"><div class="pcard__description">AI Developer. I designed problems that show where frontier language models fail.</div>
-<div class="pcard__feature-grid"><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20,4C21.1,4 22,4.9 22,6V18C22,19.1 21.1,20 20,20H4C2.9,20 2,19.1 2,18V6C2,4.9 2.9,4 4,4H20M4,6V18H20V6H4M6,9H18V11H6V9M6,13H16V15H6V13Z"/></svg></div><span class="pcard__feature-text">ML problems</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.56L16.07,16.43L16.62,10.33H9.38L9.2,8.3H16.8L17,6.31H7L7.56,12.32H14.45L14.22,14.9L12,15.5L9.78,14.9L9.64,13.24H7.64L7.93,16.43L12,17.56M4.07,3H19.93L18.5,19.2L12,21L5.5,19.2L4.07,3Z"/></svg></div><span class="pcard__feature-text">CS problems</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z"/></svg></div><span class="pcard__feature-text">Scoring rubrics</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.19,6.35C8.41,7.13 7.75,8.05 7.25,9H5V11H7.12C7.05,11.32 7,11.66 7,12C7,12.34 7.05,12.68 7.12,13H5V15H7.25C7.75,15.95 8.41,16.87 9.19,17.65L7.77,19.07L9.88,21.18L11.3,19.77C11.85,20.03 12.41,20.2 13,20.31V23H15V20.31C15.59,20.2 16.15,20.03 16.7,19.77L18.12,21.18L20.23,19.07L18.81,17.65C19.59,16.87 20.25,15.95 20.75,15H23V13H20.88C20.95,12.68 21,12.34 21,12C21,11.66 20.95,11.32 20.88,11H23V9H20.75C20.25,8.05 19.59,7.13 18.81,6.35L20.23,4.93L18.12,2.82L16.7,4.23C16.15,3.97 15.59,3.8 15,3.69V1H13V3.69C12.41,3.8 11.85,3.97 11.3,4.23L9.88,2.82L7.77,4.93L9.19,6.35M13,17A5,5 0 0,1 8,12A5,5 0 0,1 13,7A5,5 0 0,1 18,12A5,5 0 0,1 13,17Z"/></svg></div><span class="pcard__feature-text">Model testing</span></div></div>
-<div class="pcard__actions"><div class="pcard__price">~30%<span class="pcard__price-period">average model pass rate</span></div><button class="pcard__button" type="button" aria-haspopup="dialog" aria-label="Open KVGAI Tech">Open</button></div></div>
-</article>
-<article class="pcard pcard--card" data-open="d-yal">
-<div class="pcard__glow"></div>
-<div class="pcard__title-area"><h3>Yal.ai</h3><span class="pcard__tag">Remote</span></div>
-<div class="pcard__body"><div class="pcard__description">Prompt Engineer Intern. I built clean, consistent datasets for training AI models.</div>
-<div class="pcard__feature-grid"><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20,4C21.1,4 22,4.9 22,6V18C22,19.1 21.1,20 20,20H4C2.9,20 2,19.1 2,18V6C2,4.9 2.9,4 4,4H20M4,6V18H20V6H4M6,9H18V11H6V9M6,13H16V15H6V13Z"/></svg></div><span class="pcard__feature-text">Data collection</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.56L16.07,16.43L16.62,10.33H9.38L9.2,8.3H16.8L17,6.31H7L7.56,12.32H14.45L14.22,14.9L12,15.5L9.78,14.9L9.64,13.24H7.64L7.93,16.43L12,17.56M4.07,3H19.93L18.5,19.2L12,21L5.5,19.2L4.07,3Z"/></svg></div><span class="pcard__feature-text">Quality checks</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.5,4L19.66,8.35L18.7,8.61C18.25,7.74 17.79,6.87 17.26,6.43C16.73,6 16.11,6 15.5,6H13V16.5C13,17 13,17.5 13.33,17.75C13.67,18 14.33,18 15,18V19H9V18C9.67,18 10.33,18 10.67,17.75C11,17.5 11,17 11,16.5V6H8.5C7.89,6 7.27,6 6.74,6.43C6.21,6.87 5.75,7.74 5.3,8.61L4.34,8.35L5.5,4H18.5Z"/></svg></div><span class="pcard__feature-text">Prompt design</span></div><div class="pcard__feature-item"><div class="pcard__feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.19,6.35C8.41,7.13 7.75,8.05 7.25,9H5V11H7.12C7.05,11.32 7,11.66 7,12C7,12.34 7.05,12.68 7.12,13H5V15H7.25C7.75,15.95 8.41,16.87 9.19,17.65L7.77,19.07L9.88,21.18L11.3,19.77C11.85,20.03 12.41,20.2 13,20.31V23H15V20.31C15.59,20.2 16.15,20.03 16.7,19.77L18.12,21.18L20.23,19.07L18.81,17.65C19.59,16.87 20.25,15.95 20.75,15H23V13H20.88C20.95,12.68 21,12.34 21,12C21,11.66 20.95,11.32 20.88,11H23V9H20.75C20.25,8.05 19.59,7.13 18.81,6.35L20.23,4.93L18.12,2.82L16.7,4.23C16.15,3.97 15.59,3.8 15,3.69V1H13V3.69C12.41,3.8 11.85,3.97 11.3,4.23L9.88,2.82L7.77,4.93L9.19,6.35M13,17A5,5 0 0,1 8,12A5,5 0 0,1 13,7A5,5 0 0,1 18,12A5,5 0 0,1 13,17Z"/></svg></div><span class="pcard__feature-text">AI evaluation</span></div></div>
-<div class="pcard__actions"><div class="pcard__price">10–15<span class="pcard__price-period">prompt variations per task</span></div><button class="pcard__button" type="button" aria-haspopup="dialog" aria-label="Open Yal.ai">Open</button></div></div>
-</article>
+<div class="vhs" id="vhs">
+<div class="bay"><button class="tape" type="button" data-k="0" aria-pressed="false" style="--c:#8b8fa6"><span class="tape__in"><span class="tape__label">Yal.ai<small>Prompt Engineer, Jul ’25 to Feb ’26</small></span><span class="tape__win" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span></span></button></div>
+<div class="bay"><button class="tape" type="button" data-k="1" aria-pressed="false" style="--c:#5b93ea"><span class="tape__in"><span class="tape__label">KVGAI Tech<small>AI Developer, Jan to Mar ’26</small></span><span class="tape__win" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span></span></button></div>
+<div class="bay"><button class="tape" type="button" data-k="2" aria-pressed="false" style="--c:#e8842a"><span class="tape__in"><span class="tape__label">Espire Infolabs<small>AI Data Engineer, Aug ’26 to now</small></span><span class="tape__win" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span></span></button></div>
+<div class="player"><div class="player__body"><div class="slot"></div></div><div class="player__front"></div>
+<div class="lcd" id="lcd" aria-hidden="true"><span>No tape</span><span>0:00</span></div>
+<div class="vkeys" style="z-index:4"><button type="button" id="vprev" aria-label="Previous tape" title="Previous tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16L2 12zM22 4v16L12 12z"/></svg></button><button type="button" id="vplay" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button><button type="button" id="vnext" aria-label="Next tape" title="Next tape"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4l10 8-10 8zM12 4l10 8-10 8z"/></svg></button><button type="button" id="veject" aria-label="Eject" title="Eject"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 10H3zM3 17h18v3H3z"/></svg></button></div></div>
+<div class="show" id="show" aria-live="polite"><canvas width="150" height="90" aria-hidden="true"></canvas>
+<p class="idle on">Pick a tape to play it.</p>
+<article class="story"><h3>Yal.ai</h3><p>Prompt Engineer Intern, remote. July 2025 to February 2026</p><p>I collected and validated datasets for AI training and evaluation, using a five-point quality check to keep them consistent.</p><p>For each task I refined 10 to 15 prompt variations to get high-quality training data.</p><p>Dataset curation, prompt design, AI evaluation</p></article>
+<article class="story"><h3>KVGAI Tech</h3><p>AI Developer, remote. January to March 2026</p><p>I designed machine learning and computer science benchmark problems that show where frontier language models fail.</p><p>Each one was reproducible, had a single correct answer and 5 to 10 scoring rubrics, and was tuned so models passed about 30% of the time across five runs.</p><p>Data cleaning, feature engineering, model selection, statistical analysis</p></article>
+<article class="story"><h3>Espire Infolabs</h3><p>AI Data Engineer Intern, hybrid. August 2026 to now</p><p>I build onboarding workflows, document management and REST APIs for a platform that sets up new customers on a warehouse management system.</p><p>I also built AI-assisted document processing with Mistral AI. It reads client documents and extracts warehouse configurations and business requirements.</p><p>FastAPI, PostgreSQL, React, Mistral AI</p></article>
+</div>
 </div></div></section>
 
 <section class="band white" id="about"><div class="in about">
@@ -507,18 +550,6 @@ section:focus,#top:focus,#contact:focus{outline:none}
 <p class="tech">Java 21, Spring Boot 4, Spring Data JPA, MySQL, Spring Mail</p>
 <a class="pcard__button" href="https://github.com/shashank0470/TripEasy">Code on GitHub</a></div>
 <ul><li>Every request is validated before it reaches the business logic.</li><li>One global handler turns failures into clear error messages.</li><li>Responses use separate data objects, so database entities are never exposed.</li><li>Next up: completing and cancelling trips, then search and API docs.</li></ul></div></div>
-</dialog>
-<dialog class="pcard" id="d-espire" aria-labelledby="d-espire-t">
-<div class="pcard__title-area"><h3 id="d-espire-t">Espire Infolabs</h3><button class="pcard__button" type="button" data-close>Close</button></div>
-<div class="pcard__body"><p><b>AI Data Engineer Intern, hybrid</b><br>August 2026 to present</p><p>I build onboarding workflows, document management and REST APIs for a platform that sets up new customers on a warehouse management system, using FastAPI, PostgreSQL and React.</p><p>I also implemented AI-assisted document processing with Mistral AI. It reads client documents and extracts warehouse configurations and business requirements.</p></div>
-</dialog>
-<dialog class="pcard" id="d-kvgai" aria-labelledby="d-kvgai-t">
-<div class="pcard__title-area"><h3 id="d-kvgai-t">KVGAI Tech</h3><button class="pcard__button" type="button" data-close>Close</button></div>
-<div class="pcard__body"><p><b>AI Developer, remote</b><br>January to March 2026</p><p>I designed machine learning and computer science benchmark problems that show where frontier language models fail, covering data cleaning, feature engineering, model selection and statistical analysis.</p><p>Each task was reproducible, had a single correct answer and 5 to 10 scoring rubrics, and was tuned so models passed about 30% of the time across five independent runs.</p></div>
-</dialog>
-<dialog class="pcard" id="d-yal" aria-labelledby="d-yal-t">
-<div class="pcard__title-area"><h3 id="d-yal-t">Yal.ai</h3><button class="pcard__button" type="button" data-close>Close</button></div>
-<div class="pcard__body"><p><b>Prompt Engineer Intern, remote</b><br>July 2025 to February 2026</p><p>I collected and validated datasets for AI training and evaluation, using a five-point quality check to keep them consistent.</p><p>For each task I refined 10 to 15 prompt variations to get high-quality training data.</p></div>
 </dialog>
 </div>
 
@@ -1256,14 +1287,14 @@ let lost = false;
 // straight to the section when the device has animation effects switched off.
 {
   let raf=0;const halt=()=>{cancelAnimationFrame(raf);raf=0};
-  const glideTo=el=>{
+  const glideTo=(el,up=0,quiet)=>{
     halt();const page=document.documentElement,from=scrollY,t0=performance.now();
-    const to=el.id==='top'?0:Math.max(0,Math.min(page.scrollHeight-innerHeight,el.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(page).scrollPaddingTop)));
+    const to=el.id==='top'?0:Math.max(0,Math.min(page.scrollHeight-innerHeight,el.getBoundingClientRect().top+scrollY-up-parseFloat(getComputedStyle(page).scrollPaddingTop)));
     const ms=Math.min(1800,850+Math.abs(to-from)*.28);
     const step=now=>{
       const k=Math.min(1,Math.max(0,(now-t0)/ms)),e=k<.5?4*k**3:1-(-2*k+2)**3/2;
       scrollTo(0,from+(to-from)*e);
-      if(k<1)raf=requestAnimationFrame(step);else{raf=0;el.tabIndex=-1;el.focus({preventScroll:true})}
+      if(k<1)raf=requestAnimationFrame(step);else{raf=0;if(!quiet){el.tabIndex=-1;el.focus({preventScroll:true})}}
     };
     if(Math.abs(to-from)>1)raf=requestAnimationFrame(step);
   };
@@ -1272,6 +1303,7 @@ let lost = false;
     if(!el||e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();glideTo(el);
   });
+  addEventListener('glide',e=>glideTo(e.detail.el,e.detail.up,true));
   // The visitor's own scrolling always wins.
   for(const t of['wheel','touchstart'])addEventListener(t,halt,{passive:true});
   addEventListener('keydown',e=>/^(Arrow|Page|Home|End| )/.test(e.key)&&halt());
@@ -2194,5 +2226,58 @@ document.querySelectorAll('.pcard--card').forEach(card=>{
   d.oncancel=e=>{e.preventDefault();close()};
   d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))close()};
 });
+
+// Work: pick a tape, it slides into the player and its story comes on.
+{
+const vhs=$('vhs'),tapes=[...vhs.querySelectorAll('.tape')],slot=vhs.querySelector('.slot'),show=$('show'),stories=[...show.querySelectorAll('.story')],idle=show.querySelector('.idle'),noise=show.querySelector('canvas'),nx=noise.getContext('2d'),lcd=$('lcd').children;
+const names=['Yal.ai','KVGAI','Espire'],rest=[-3,1.6,-1.4];
+let cur=-1,lastK=2,token=0,began=0,clock=0;
+const wait=t=>new Promise(r=>setTimeout(r,t));
+// Where a tape sits when it is in the slot, measured from its own place on the shelf.
+const home=k=>{const bay=tapes[k].parentNode,b=vhs.getBoundingClientRect();let x=bay.offsetLeft,y=bay.offsetTop;
+  const p=slot.getBoundingClientRect();return{x:p.left-b.left+(p.width-bay.offsetWidth)/2-x,y:p.bottom-b.top-bay.offsetHeight+13-y}};
+// The shelf place is tilted, so undo the tilt while the tape is in the player.
+const pose=(k,x,y,rot)=>`rotate(${-rest[k]}deg) translate(${x}px,${y}px) rotate(${rot+rest[k]}deg)`;
+const flat=k=>pose(k,0,0,0),inside=k=>{const h=home(k);return pose(k,h.x,h.y,-rest[k])};
+const move=(k,frames,ms)=>{const t=tapes[k],from=getComputedStyle(t).transform;t.getAnimations().forEach(a=>a.cancel());
+  t.style.transform=frames.at(-1).transform;return t.animate([{transform:from},...frames],{duration:ms}).finished.catch(()=>{})};
+const layer=(k,z)=>tapes[k].parentNode.style.zIndex=z;
+function snow(ms){const end=performance.now()+ms,im=nx.createImageData(150,90);noise.style.opacity=1;
+  (function f(){for(let i=0;i<im.data.length;i+=4){const v=Math.random()*210;im.data[i]=v*.85;im.data[i+1]=v*.93;im.data[i+2]=v;im.data[i+3]=255}nx.putImageData(im,0,0);
+    if(performance.now()<end)requestAnimationFrame(f);else noise.animate([{opacity:1},{opacity:0}],{duration:180}).finished.then(()=>noise.style.opacity=0)})()}
+const tell=k=>{stories.forEach((e,i)=>e.classList.toggle('on',i===k));idle.classList.toggle('on',k<0)};
+function say(a,b){lcd[0].textContent=a;lcd[1].textContent=b}
+function tick(){clearInterval(clock);began=performance.now();const f=()=>{const n=Math.floor((performance.now()-began)/1000);say(names[cur],Math.floor(n/60)+':'+String(n%60).padStart(2,'0'))};f();clock=setInterval(f,1000)}
+async function out(k){
+  tapes[k].setAttribute('aria-pressed','false');layer(k,2);const h=home(k);
+  const up=pose(k,h.x,h.y-150,-rest[k]);
+  await move(k,[{transform:up,easing:'cubic-bezier(.4,0,.2,1)'}],300);
+  if(cur===k)return;layer(k,5);
+  await move(k,[{transform:pose(k,h.x*.4,h.y*.35-70,rest[k]*3),offset:.45},{transform:flat(k)}].map(f=>({...f,easing:'ease-in-out'})),560);
+  if(cur!==k)layer(k,'');tapes[k].style.transform=cur===k?tapes[k].style.transform:'';
+}
+async function play(k){
+  if(k===cur)return;const me=++token,old=cur;cur=k;lastK=k;clearInterval(clock);vhs.classList.remove('playing');say(names[k],'Loading');
+  if(old>=0){out(old);await wait(330);if(me!==token){return}}
+  tapes.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===k)));layer(k,6);
+  const h=home(k);
+  await move(k,[{transform:pose(k,h.x*.55,Math.min(h.y*.35,0)-46,6),offset:.45,easing:'ease-in-out'},{transform:pose(k,h.x,h.y-165,-rest[k]),easing:'ease-out'}],620);
+  if(me!==token){if(cur!==k)back(k);return}
+  layer(k,2);
+  await move(k,[{transform:pose(k,h.x,h.y+5,-rest[k]),offset:.8,easing:'ease-out'},{transform:inside(k)}],420);
+  if(me!==token){if(cur!==k)back(k);return}
+  vhs.classList.add('playing');snow(320);await wait(200);if(me!==token)return;tell(k);tick();
+}
+function back(k){tapes[k].setAttribute('aria-pressed','false');layer(k,5);move(k,[{transform:flat(k)}],420).then(()=>{if(cur!==k){layer(k,'');tapes[k].style.transform=''}})}
+function eject(){if(cur<0)return;const k=cur;cur=-1;token++;clearInterval(clock);vhs.classList.remove('playing');say('No tape','0:00');snow(260);tell(-1);out(k)}
+tapes.forEach((t,k)=>t.onclick=()=>{if(cur===k)return eject();play(k);
+  // On narrow screens the player sits below the shelf, so follow the tape down.
+  if(innerWidth<=1140)dispatchEvent(new CustomEvent('glide',{detail:{el:vhs.querySelector('.player'),up:120}}))});
+$('veject').onclick=eject;$('vplay').onclick=()=>play(cur<0?lastK:cur);
+const step=d=>play(((cur<0?lastK:cur)+d+3)%3);$('vprev').onclick=()=>step(-1);$('vnext').onclick=()=>step(1);
+// The newest job plays by itself the first time the section is on screen.
+const first=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&!document.documentElement.classList.contains('tvon')){first.disconnect();if(cur<0&&!token)play(2)}},{threshold:.35});first.observe(show);
+addEventListener('resize',()=>{if(cur>=0&&vhs.classList.contains('playing'))tapes[cur].style.transform=inside(cur)});
+}
 }</script>
 </body></html>
